@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DokuArac</AssemblyName>
+    <RootNamespace>DokuArac</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Arac\Sozluk.cs" Link="Sozluk.cs" />
+    <Compile Include="..\Arac\MakineCeviri.cs" Link="MakineCeviri.cs" />
+    <Compile Include="..\Arac\Cevirmenler.cs" Link="Cevirmenler.cs" />
+    <Compile Include="..\Arac\CeviriAyarlari.cs" Link="CeviriAyarlari.cs" />
+    <Compile Include="..\Arac\Yollar.cs" Link="Yollar.cs" />
+    <Compile Include="..\Arac\AracYoneticisi.cs" Link="AracYoneticisi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.16.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
+  </ItemGroup>
+</Project>

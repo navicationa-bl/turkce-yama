@@ -1,0 +1,10 @@
+<Project>
+  <!-- İsteğe bağlı: TY_OBJ ortam değişkeni verilirse derleme ara dosyaları oraya yazılır (sistem diski doluysa) -->
+  <PropertyGroup Condition="'$(TY_OBJ)' != ''">
+    <BaseIntermediateOutputPath>$(TY_OBJ)\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- proje klasöründe kalmış eski obj/bin içerikleri derlemeye karışmasın -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>
