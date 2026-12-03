@@ -49,7 +49,9 @@ if ($KaynakGonder) { & (Join-Path $kok 'tools\Kaynak-Gonder.ps1') -Depo $Depo -M
 
 if ($Yukle) {
     if (-not $Notlar) { $Notlar = "Türkçe Yama $Surum" }
-    & gh release create "v$Surum" $zip --repo $Depo --title "Türkçe Yama $Surum" --notes $Notlar
+    $nf = Join-Path $Cikti "notlar.md"
+    [IO.File]::WriteAllText($nf, $Notlar, (New-Object Text.UTF8Encoding $false))   # PowerShell 5 tırnaklı argümanları bozuyor
+    & gh release create "v$Surum" $zip --repo $Depo --title "Türkçe Yama $Surum" --notes-file $nf
     if ($LASTEXITCODE -ne 0) { throw 'GitHub sürümü oluşturulamadı' }
     Write-Host "Yayınlandı: https://github.com/$Depo/releases/tag/v$Surum"
 }
