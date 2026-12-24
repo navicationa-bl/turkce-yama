@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TurkceYama</AssemblyName>
+    <RootNamespace>TurkceYama.Arayuz</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>ikon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>TurkceYama.Arayuz.Program</StartupObject>
+    <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cekirdek\Cekirdek.csproj" />
+    <Resource Include="ikon.ico" />
+    <Resource Include="ikon.png" />
+  </ItemGroup>
+</Project>

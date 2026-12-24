@@ -1,10 +1,28 @@
 <Project>
-  <!-- İsteğe bağlı: TY_OBJ ortam değişkeni verilirse derleme ara dosyaları oraya yazılır (sistem diski doluysa) -->
+  <!-- Derleme ara dosyaları OneDrive'a ve dolu sistem diskine yazılmasın: TY_OBJ verilirse oraya gider. -->
   <PropertyGroup Condition="'$(TY_OBJ)' != ''">
-    <BaseIntermediateOutputPath>$(TY_OBJ)\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseIntermediateOutputPath>$(TY_OBJ)\v2\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(TY_OBJ)\v2\cikti$(TY_CIKTI)\$(MSBuildProjectName)\</BaseOutputPath>
   </PropertyGroup>
   <PropertyGroup>
-    <!-- proje klasöründe kalmış eski obj/bin içerikleri derlemeye karışmasın -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>2.0.0</Version>
+    <Product>Türkçe Yama</Product>
     <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    <NoWarn>$(NoWarn);CA1416;NU1701;NU1903;NU1902;CS8632</NoWarn>
+    <!-- UndertaleModTool CLI klasörü (GPL-3.0): GameMaker desteği için -->
+    <UtmtDir Condition="'$(UtmtDir)' == ''">$(TY_UTMT)</UtmtDir>
   </PropertyGroup>
+  <!-- Bütün projelerde: yalnız Cekirdek'e yazılırsa çalıştırılabilir projenin deps.json dosyasına girmez ve çalışırken bulunamaz. -->
+  <ItemGroup>
+    <Reference Include="UndertaleModLib"><HintPath>$(UtmtDir)\UndertaleModLib.dll</HintPath></Reference>
+    <Reference Include="Underanalyzer"><HintPath>$(UtmtDir)\Underanalyzer.dll</HintPath></Reference>
+    <Reference Include="Magick.NET-Q8-AnyCPU"><HintPath>$(UtmtDir)\Magick.NET-Q8-AnyCPU.dll</HintPath></Reference>
+    <Reference Include="Magick.NET.Core"><HintPath>$(UtmtDir)\Magick.NET.Core.dll</HintPath></Reference>
+    <Reference Include="ICSharpCode.SharpZipLib"><HintPath>$(UtmtDir)\ICSharpCode.SharpZipLib.dll</HintPath></Reference>
+  </ItemGroup>
 </Project>

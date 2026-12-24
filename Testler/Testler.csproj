@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><OutputType>Exe</OutputType><AssemblyName>TyTest</AssemblyName><RootNamespace>TurkceYama.Testler</RootNamespace></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\Cekirdek\Cekirdek.csproj" /><Compile Remove="Surucu\**" /></ItemGroup>
+</Project>

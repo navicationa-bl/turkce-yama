@@ -1,4 +1,4 @@
-# Kaynak kodu GitHub deposunun main dalına tek bir commit olarak gönderir (git kurulu olmasa da çalışır; gh CLI gerekir).
+﻿# Kaynak kodu GitHub deposunun main dalına tek bir commit olarak gönderir (git kurulu olmasa da çalışır; gh CLI gerekir).
 # .gitignore'daki klasörler (bin, obj, Oyunlar, ...) gönderilmez.
 param(
     [string]$Depo = "navicationa-bl/turkce-yama",
@@ -31,14 +31,19 @@ if ($bos) {
 $ust = $ref.object.sha
 
 $dosyalar = Get-ChildItem $kok -Recurse -File -Force | Where-Object { ($_.FullName + '\') -notmatch $haric -and $_.FullName -notmatch '\\\.git\\' }
-$agac = @()
+$agac = @(); $utf8 = New-Object Text.UTF8Encoding $false, $true
 foreach ($d in $dosyalar) {
     $yol = $d.FullName.Substring($kok.Length + 1).Replace('\', '/')
-    $blob = Api "git/blobs" POST @{ content = [Convert]::ToBase64String([IO.File]::ReadAllBytes($d.FullName)); encoding = "base64" }
-    $agac += @{ path = $yol; mode = "100644"; type = "blob"; sha = $blob.sha }
+    $bayt = [IO.File]::ReadAllBytes($d.FullName); $metin = $null; if ([Array]::IndexOf($bayt, [byte]0) -lt 0) { try { $metin = $utf8.GetString($bayt) } catch { } }
+    # metin dosyaları ağaçla birlikte tek istekte gider; ikon, resim gibi ikili dosyalar ayrı yüklenir
+    if ($null -ne $metin) { $agac += @{ path = $yol; mode = "100644"; type = "blob"; content = $metin } }
+    else { $blob = Api "git/blobs" POST @{ content = [Convert]::ToBase64String($bayt); encoding = "base64" }; $agac += @{ path = $yol; mode = "100644"; type = "blob"; sha = $blob.sha } }
     Write-Host "  + $yol"
 }
 $tree = Api "git/trees" POST @{ tree = $agac }
-$commit = Api "git/commits" POST @{ message = $Mesaj; tree = $tree.sha; parents = @($ust) }
-Api "git/refs/heads/$Dal" PATCH @{ sha = $commit.sha; force = $true } | Out-Null
+# Commit bilgisi herkese açıktır: hesabın gerçek e-postası yerine GitHub'ın gizli adresi yazılır
+$ben = & gh api user | ConvertFrom-Json; if ($LASTEXITCODE -ne 0) { throw "GitHub hesabı okunamadı" }
+$kim = @{ name = $ben.login; email = "$($ben.id)+$($ben.login)@users.noreply.github.com"; date = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ") }
+$commit = Api "git/commits" POST @{ message = $Mesaj; tree = $tree.sha; parents = @($ust); author = $kim; committer = $kim }
+Api "git/refs/heads/$Dal" PATCH @{ sha = $commit.sha; force = $false } | Out-Null
 Write-Host "Gönderildi: $($dosyalar.Count) dosya, commit $($commit.sha.Substring(0,7)) -> https://github.com/$Depo"

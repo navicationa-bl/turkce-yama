@@ -1,0 +1,29 @@
+﻿Türkçe Yama, GNU General Public License 3.0 ile dağıtılır. Aşağıdaki açık kaynak projeleri ve verileri kullanır; her biri kendi lisansıyla dağıtılır.
+
+Programla birlikte gelenler
+  UndertaleModLib, Underanalyzer (UnderminersTeam)   GPL-3.0 / MPL-2.0   github.com/UnderminersTeam/UndertaleModTool
+  AssetsTools.NET ve ekleri (nesrak1)                MIT                 github.com/nesrak1/AssetsTools.NET
+  LibCpp2IL / Cpp2IL (SamboyCoding)                  MIT                 github.com/SamboyCoding/Cpp2IL
+  Mono.Cecil (Jb Evain)                              MIT                 github.com/jbevain/cecil
+  Iced (0xd4d)                                       MIT                 github.com/icedland/iced
+  RapidOcrNet, PP-OCR modelleri (RapidAI, PaddlePaddle)  Apache-2.0      github.com/RapidAI/RapidOCR
+  ONNX Runtime (Microsoft)                           MIT                 github.com/microsoft/onnxruntime
+  SkiaSharp / Skia                                   MIT / BSD-3         github.com/mono/SkiaSharp
+  BCnEncoder.Net                                     MIT / Unlicense     github.com/Nominom/BCnEncoder.NET
+  Magick.NET                                         Apache-2.0          github.com/dlemstra/Magick.NET
+  SharpZipLib                                        MIT                 github.com/icsharpcode/SharpZipLib
+  ZstdSharp                                          MIT                 github.com/oleg-st/ZstdSharp
+  LZMA SDK (Igor Pavlov)                             kamu malı
+  LzxDecoder (Stuart Caie, Ali Scissons)             LGPL-2.1 / Ms-PL    MonoGame içinden
+  Microsoft.Data.Sqlite, SQLite                      MIT / kamu malı
+  Anthropic .NET SDK                                 MIT
+  FrequencyWords İngilizce sözcük sıklıkları (Hermit Dave)  CC-BY-SA-4.0  github.com/hermitdave/FrequencyWords
+
+Gerektiğinde internetten indirilenler
+  MI-GAN resim onarım modeli (Picsart)               MIT                 github.com/Picsart-AI-Research/MI-GAN
+  Google Fonts yazı tipleri                          SIL OFL / Apache-2.0  github.com/google/fonts
+  llama.cpp                                          MIT                 github.com/ggml-org/llama.cpp
+  Yerel çeviri modeli (Tencent Hy-MT3)               kendi lisansı       huggingface.co/tencent
+  repak, retoc (Unreal paketleri)                    MIT / Apache-2.0    github.com/trumank
+
+Oyunların adları, metinleri ve resimleri kendi sahiplerinindir. Program yalnız kendi bilgisayarındaki oyunu değiştirir.
